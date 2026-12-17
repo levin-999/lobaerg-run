@@ -47,7 +47,7 @@ const sponsorGroups = [
   },
   {
     title: "Newsletter- und Flyer-Sponsoren",
-    names: ["Gate Swiss", "Wyss Immobilien", "Immo-Lounge", "Immopartner58", "Spatia", "Tomco Personal"],
+    names: ["Gate Swiss", "Wyss Immobilien", "Immo-Lounge", "Immopartner58", "Spatia", "Homeling", "Käser & Vögeli"],
   },
   {
     title: "Unterstützung",
@@ -276,7 +276,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <img src="/lobaerg-assets/finisher.jpg" alt="Finisherpreise des Lobärg-Run" className="h-full min-h-72 w-full rounded-lg object-cover shadow-sm" />
+          <img src="/lobaerg-assets/finisher-sommertee.jpg" alt="Finisherpreise des Lobärg-Run" className="h-full min-h-72 w-full rounded-lg object-cover shadow-sm" />
         </div>
       </section>
 
