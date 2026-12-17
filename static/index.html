@@ -8,7 +8,7 @@
     <link rel="canonical" href="__SITE_URL__/" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#213322" />
+    <meta name="theme-color" content="#201940" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:site_name" content="Lobärg-Run" />
@@ -46,986 +46,428 @@
     </script>
     <style>
       :root {
-        --paper: #f4f1e7;
-        --ink: #182118;
-        --forest: #213322;
-        --moss: #58774a;
-        --lime: #d7ef65;
+        --ink: #201940;
+        --muted: #5a5670;
+        --line: #dedde6;
+        --soft: #f5f5f8;
+        --yellow: #f8eb26;
         --white: #ffffff;
+        --radius: 8px;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
-      html {
-        scroll-behavior: smooth;
-      }
+      html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
       body {
         margin: 0;
-        background: var(--paper);
+        background: var(--white);
         color: var(--ink);
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 1.0625rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
-      img {
-        display: block;
-        max-width: 100%;
-      }
+      img { display: block; max-width: 100%; height: auto; }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      h1, h2, h3, p, ul, dl, dd { margin: 0; }
+      ul { padding: 0; list-style: none; }
+      :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
+      .wrap { width: min(100% - 40px, 1120px); margin-inline: auto; }
 
-      .wrap {
-        width: min(100% - 40px, 1180px);
-        margin: 0 auto;
-      }
-
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        border-bottom: 1px solid rgba(24, 33, 24, 0.1);
-        background: rgba(244, 241, 231, 0.9);
-        backdrop-filter: blur(14px);
-      }
-
-      .nav {
-        display: flex;
-        min-height: 66px;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-      }
-
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 0.88rem;
-        font-weight: 900;
-        text-transform: uppercase;
-      }
-
-      .brand img {
-        width: 42px;
-        height: 42px;
-        object-fit: contain;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        color: rgba(24, 33, 24, 0.72);
-        font-size: 0.95rem;
-        font-weight: 700;
-      }
+      /* Kopfzeile */
+      .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--white); }
+      .nav { display: flex; min-height: 68px; align-items: center; gap: 28px; }
+      .brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; font-weight: 800; text-decoration: none; white-space: nowrap; }
+      .brand img { width: 40px; height: 44px; }
+      .nav-links { display: flex; gap: 28px; }
+      .nav-links a, .menu a { font-weight: 600; text-decoration: none; }
+      .nav-links a:hover, .menu a:hover { text-decoration: underline; }
+      .menu { display: none; }
 
       .button {
         display: inline-flex;
         min-height: 44px;
         align-items: center;
         justify-content: center;
-        gap: 9px;
-        border-radius: 999px;
+        border-radius: var(--radius);
         padding: 0 20px;
-        border: 1px solid transparent;
-        background: var(--ink);
-        color: var(--white);
-        font-size: 0.94rem;
-        font-weight: 800;
-        transition: transform 160ms ease, background 160ms ease, color 160ms ease, border 160ms ease;
-      }
-
-      .button:hover {
-        transform: translateY(-1px);
-        background: var(--moss);
-      }
-
-      .button.light {
-        background: var(--white);
+        background: var(--yellow);
         color: var(--ink);
-      }
-
-      .button.light:hover {
-        background: var(--lime);
-      }
-
-      .button.outline {
-        border-color: rgba(24, 33, 24, 0.22);
-        background: rgba(255, 255, 255, 0.74);
-        color: var(--ink);
-      }
-
-      .button.outline:hover {
-        border-color: var(--moss);
-        color: var(--moss);
-        background: var(--white);
-      }
-
-      .arrow {
-        width: 17px;
-        height: 17px;
-      }
-
-      .hero {
-        position: relative;
-        min-height: 690px;
-        overflow: hidden;
-        isolation: isolate;
-      }
-
-      .hero::before {
-        position: absolute;
-        inset: 0;
-        z-index: -2;
-        content: "";
-        background: url("/lobaerg-assets/run-panorama.jpg") center / cover no-repeat;
-        transform: scale(1.1);
-      }
-
-      .hero::after {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        content: "";
-        background: linear-gradient(90deg, rgba(22, 33, 24, 0.94), rgba(22, 33, 24, 0.72) 44%, rgba(22, 33, 24, 0.22));
-      }
-
-      .hero-grid {
-        display: grid;
-        min-height: 690px;
-        align-items: center;
-        gap: 48px;
-        padding: 76px 0;
-      }
-
-      .eyebrow,
-      .section-kicker,
-      .card-kicker {
-        font-size: 0.78rem;
-        font-weight: 900;
-        text-transform: uppercase;
-      }
-
-      .eyebrow {
-        color: var(--lime);
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin: 0;
-      }
-
-      h1 {
-        max-width: 820px;
-        margin-top: 18px;
-        color: var(--white);
-        font-size: clamp(3.4rem, 8vw, 6.9rem);
-        font-weight: 950;
-        line-height: 0.94;
-      }
-
-      .hero-copy {
-        max-width: 700px;
-        margin-top: 25px;
-        color: rgba(255, 255, 255, 0.87);
-        font-size: clamp(1.08rem, 2vw, 1.25rem);
-        line-height: 1.72;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
-      }
-
-      .fact-panel {
-        display: grid;
-        gap: 12px;
-      }
-
-      .facts {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-      }
-
-      .fact {
-        min-height: 126px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.92);
-        padding: 18px;
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
-      }
-
-      .fact .label {
-        color: var(--moss);
-        font-size: 0.74rem;
-        font-weight: 900;
-        text-transform: uppercase;
-      }
-
-      .fact strong {
-        display: block;
-        margin-top: 10px;
-        font-size: clamp(1.08rem, 2vw, 1.28rem);
-        font-weight: 950;
-      }
-
-      .fact span {
-        display: block;
-        margin-top: 4px;
-        color: rgba(24, 33, 24, 0.66);
-        font-size: 0.92rem;
-      }
-
-      .discipline {
-        border-radius: 8px;
-        background: var(--lime);
-        padding: 20px;
-        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
-      }
-
-      .discipline strong {
-        display: block;
-        margin-top: 9px;
-        font-size: clamp(1.25rem, 3vw, 1.7rem);
-        line-height: 1.14;
-      }
-
-      .notice {
-        border-block: 1px solid rgba(24, 33, 24, 0.1);
-        background: var(--white);
-      }
-
-      .notice-grid {
-        display: grid;
-        grid-template-columns: 0.8fr 1fr auto;
-        align-items: center;
-        gap: 26px;
-        padding: 30px 0;
-      }
-
-      .section {
-        padding: 86px 0;
-      }
-
-      .section.white {
-        background: var(--white);
-      }
-
-      .section.dark {
-        background: var(--forest);
-        color: var(--white);
-      }
-
-      .section-grid {
-        display: grid;
-        grid-template-columns: 0.75fr 1.25fr;
-        gap: 44px;
-      }
-
-      .section-kicker {
-        color: var(--moss);
-      }
-
-      .dark .section-kicker {
-        color: var(--lime);
-      }
-
-      .section-title {
-        max-width: 760px;
-        margin-top: 12px;
-        font-size: clamp(2.2rem, 5vw, 4.4rem);
-        font-weight: 950;
-        line-height: 0.98;
-      }
-
-      .lead {
-        margin-top: 22px;
-        color: rgba(24, 33, 24, 0.68);
-        font-size: 1.03rem;
-        line-height: 1.75;
-      }
-
-      .dark .lead,
-      .dark .body-copy {
-        color: rgba(255, 255, 255, 0.74);
-      }
-
-      .route-grid,
-      .info-grid,
-      .record-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .card {
-        overflow: hidden;
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: var(--white);
-        box-shadow: 0 1px 0 rgba(24, 33, 24, 0.04);
-      }
-
-      .route-image {
-        height: 270px;
-        width: 100%;
-        object-fit: cover;
-      }
-
-      .card-body {
-        padding: 22px;
-      }
-
-      .card-kicker {
-        color: var(--moss);
-      }
-
-      .route-distance {
-        margin-top: 6px;
-        font-size: 2.65rem;
-        font-weight: 950;
-      }
-
-      .body-copy {
-        margin-top: 13px;
-        color: rgba(24, 33, 24, 0.67);
-        line-height: 1.72;
-      }
-
-      .inline-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 18px;
-        color: var(--moss);
-        font-size: 0.95rem;
-        font-weight: 900;
-      }
-
-      .team-cards {
-        display: grid;
-        gap: 16px;
-      }
-
-      .team-card,
-      .record-card {
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.08);
-        padding: 22px;
-      }
-
-      .team-card h3,
-      .info-card h3 {
-        font-size: 1.28rem;
-        font-weight: 950;
-      }
-
-      .info-card {
-        min-height: 190px;
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: var(--white);
-        padding: 22px;
-      }
-
-      .prize-grid,
-      .arrival-grid {
-        display: grid;
-        grid-template-columns: 1fr 0.9fr;
-        gap: 42px;
-        align-items: stretch;
-      }
-
-      .prize-list {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 26px;
-      }
-
-      .prize-list span {
-        border-radius: 8px;
-        background: rgba(215, 239, 101, 0.6);
-        padding: 16px;
-        font-weight: 900;
-      }
-
-      .media-image {
-        min-height: 310px;
-        height: 100%;
-        width: 100%;
-        border-radius: 8px;
-        object-fit: cover;
-        box-shadow: 0 1px 0 rgba(24, 33, 24, 0.04);
-      }
-
-      .arrival-card {
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: var(--white);
-        padding: 28px;
-      }
-
-      .arrival-heading {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-
-      .pin {
-        display: grid;
-        width: 42px;
-        height: 42px;
-        place-items: center;
-        border-radius: 999px;
-        background: var(--lime);
-      }
-
-      .program-card {
-        overflow: hidden;
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: var(--white);
-      }
-
-      .program-card img {
-        width: 100%;
-        height: 335px;
-        object-fit: cover;
-        object-position: top;
-      }
-
-      .record-card .card-kicker {
-        color: var(--lime);
-      }
-
-      .record-card strong {
-        display: block;
-        margin-top: 10px;
-        font-size: 1.25rem;
-      }
-
-      .sponsor-showcase {
-        display: grid;
-        gap: 18px;
-        min-width: 0;
-      }
-
-      .sponsor-window {
-        position: relative;
-        overflow: hidden;
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.72);
-        padding: 14px 0;
-      }
-
-      .sponsor-window::before,
-      .sponsor-window::after {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        z-index: 2;
-        width: 48px;
-        content: "";
-        pointer-events: none;
-      }
-
-      .sponsor-window::before {
-        left: 0;
-        background: linear-gradient(90deg, var(--paper), rgba(244, 241, 231, 0));
-      }
-
-      .sponsor-window::after {
-        right: 0;
-        background: linear-gradient(270deg, var(--paper), rgba(244, 241, 231, 0));
-      }
-
-      .sponsor-track {
-        display: flex;
-        width: max-content;
-        gap: 12px;
-        padding: 0 14px;
-        animation: sponsor-scroll 52s linear infinite;
-      }
-
-      .sponsor-track.reverse {
-        animation-duration: 58s;
-        animation-direction: reverse;
-      }
-
-      .sponsor-window:hover .sponsor-track {
-        animation-play-state: paused;
-      }
-
-      .sponsor-logo {
-        display: grid;
-        flex: 0 0 166px;
-        height: 88px;
-        place-items: center;
-        border: 1px solid rgba(24, 33, 24, 0.09);
-        border-radius: 8px;
-        background: var(--white);
-        padding: 14px;
-      }
-
-      .sponsor-logo img {
-        max-height: 58px;
-        width: auto;
-        max-width: 138px;
-        object-fit: contain;
-      }
-
-      .sponsor-logo.square img {
-        max-height: 66px;
-      }
-
-      .sponsor-note {
-        display: grid;
-        gap: 12px;
-        border: 1px solid rgba(24, 33, 24, 0.1);
-        border-radius: 8px;
-        background: var(--white);
-        padding: 20px;
-      }
-
-      .sponsor-note h3 {
-        margin: 0;
-        font-size: 1.05rem;
-        font-weight: 950;
-      }
-
-      @keyframes sponsor-scroll {
-        from {
-          transform: translateX(0);
-        }
-
-        to {
-          transform: translateX(-50%);
-        }
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 150ms ease, color 150ms ease;
+      }
+      .button:hover { background: var(--ink); color: var(--yellow); }
+      .button.large { min-height: 52px; padding: 0 28px; }
+      .link { font-weight: 700; text-decoration-color: var(--yellow); text-decoration-thickness: 3px; }
+      .link:hover { text-decoration-color: currentColor; }
+
+      /* Einstieg */
+      .hero { padding: 72px 0 0; }
+      h1 { margin-top: 8px; font-size: clamp(2.6rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
+      .hero-date { margin-top: 10px; font-size: clamp(1.5rem, 3.4vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+      .hero-copy { max-width: 36em; margin-top: 20px; color: var(--muted); font-size: 1.15rem; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+      .hero-photo { width: 100%; margin-top: 56px; border-radius: var(--radius); }
+      .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; border-bottom: 1px solid var(--line); }
+      .facts div { padding: 24px 20px 28px 0; }
+      .facts dt, .muted { color: var(--muted); }
+      .facts dt { font-size: 0.92rem; }
+      .facts dd { font-weight: 700; line-height: 1.4; }
+
+      /* Abschnitte */
+      .section { padding: 88px 0; }
+      .section.soft { background: var(--soft); }
+      h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; }
+      h3 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+      .lead { max-width: 42em; margin-top: 14px; color: var(--muted); }
+      .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 36px; }
+      .split { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; }
+      .side-links { display: grid; justify-items: start; gap: 12px; margin-top: 24px; }
+
+      .route img { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); object-fit: contain; }
+      .route .distance { margin-top: 18px; font-size: 2.2rem; font-weight: 800; line-height: 1.2; }
+      .route .muted { margin-bottom: 10px; }
+
+      /* Infos */
+      .faq { border-top: 1px solid var(--line); }
+      .faq details { border-bottom: 1px solid var(--line); }
+      .faq summary { position: relative; padding: 18px 40px 18px 0; font-weight: 700; cursor: pointer; list-style: none; }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary::after { position: absolute; top: 14px; right: 6px; content: "+"; font-size: 1.5rem; font-weight: 400; line-height: 1.4; }
+      .faq details[open] summary::after { content: "\2212"; }
+      .faq summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+      .answer { max-width: 42em; padding-bottom: 24px; color: var(--muted); }
+      .answer > * + * { margin-top: 12px; }
+      .answer img { width: min(100%, 420px); border-radius: var(--radius); }
+
+      .two.ruled > div { border-top: 3px solid var(--yellow); padding-top: 18px; }
+      .two.ruled p { margin-top: 8px; color: var(--muted); }
+      .prizes { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; margin-top: 48px; }
+      .prizes p { margin-top: 8px; color: var(--muted); }
+      .prizes img { border-radius: var(--radius); }
+
+      /* Resultate */
+      table { width: 100%; margin-top: 32px; border-collapse: collapse; text-align: left; }
+      th, td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+      thead th { color: var(--muted); font-weight: 600; }
+      td strong { display: block; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+
+      /* Sponsoren */
+      .sponsor-title { margin-top: 44px; }
+      .logos { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+      .logos + .lead { margin-top: 32px; }
+      .logos a { display: grid; height: 96px; place-items: center; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 14px; }
+      .logos a:hover { border-color: var(--ink); }
+      .logos img { width: auto; max-height: 64px; object-fit: contain; }
+
+      /* Abschluss */
+      .closing { background: var(--ink); color: var(--white); }
+      .closing :focus-visible { outline-color: var(--yellow); }
+      .closing-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 56px 0; }
+      .closing .button:hover { background: var(--white); color: var(--ink); }
+      .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; border-top: 1px solid rgba(255, 255, 255, 0.22); padding: 26px 0; font-size: 0.95rem; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+
+      @media (max-width: 879px) {
+        .nav { gap: 12px; }
+        .nav-links { display: none; }
+        .menu { display: block; }
+        .menu summary { display: grid; width: 44px; height: 44px; place-items: center; cursor: pointer; list-style: none; }
+        .menu summary::-webkit-details-marker { display: none; }
+        .menu svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+        .menu .close, .menu[open] .open { display: none; }
+        .menu[open] .close { display: block; }
+        .menu div { position: absolute; top: 100%; left: 0; right: 0; display: grid; border-bottom: 1px solid var(--line); background: var(--white); padding: 8px 20px 16px; box-shadow: 0 16px 24px rgba(32, 25, 64, 0.1); }
+        .menu a { padding: 12px 0; }
+        .hero { padding-top: 48px; }
+        .hero-photo { margin-top: 40px; }
+        .facts { grid-template-columns: repeat(2, 1fr); padding: 12px 0; }
+        .facts div { padding: 12px 12px 12px 0; }
+        .section { padding: 60px 0; }
+        .two, .split { grid-template-columns: 1fr; gap: 32px; }
+        .prizes { grid-template-columns: 1fr; gap: 24px; }
+        .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 560px) {
+        .nav .button { padding: 0 14px; }
+        .hero .button { width: 100%; }
+        .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        table, tbody, tr, th, td { display: block; }
+        tbody th { border: 0; padding-bottom: 0; font-size: 1.25rem; }
+        td { padding: 12px 0; }
+        td::before { display: block; color: var(--muted); font-size: 0.92rem; content: attr(data-label); }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .sponsor-track {
-          animation: none;
-        }
-      }
-
-      .footer {
-        border-top: 1px solid rgba(24, 33, 24, 0.1);
-        background: var(--white);
-      }
-
-      .footer-grid {
-        display: flex;
-        justify-content: space-between;
-        gap: 22px;
-        padding: 30px 0;
-        color: rgba(24, 33, 24, 0.66);
-        font-size: 0.95rem;
-      }
-
-      .footer strong {
-        color: var(--ink);
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 22px;
-      }
-
-      @media (min-width: 880px) {
-        .hero-grid {
-          grid-template-columns: 1.05fr 0.95fr;
-        }
-
-        .fact-panel {
-          justify-self: end;
-          max-width: 530px;
-        }
-      }
-
-      @media (max-width: 879px) {
-        .wrap {
-          width: min(100% - 28px, 1180px);
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        .hero,
-        .hero-grid {
-          min-height: auto;
-        }
-
-        .hero-grid {
-          padding: 62px 0 44px;
-        }
-
-        .hero::after {
-          background: linear-gradient(180deg, rgba(22, 33, 24, 0.92), rgba(22, 33, 24, 0.78));
-        }
-
-        .facts,
-        .route-grid,
-        .info-grid,
-        .record-grid,
-        .section-grid,
-        .prize-grid,
-        .arrival-grid,
-        .notice-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .sponsor-window {
-          overflow-x: auto;
-          scroll-snap-type: x mandatory;
-          -webkit-overflow-scrolling: touch;
-        }
-
-        .sponsor-window::before,
-        .sponsor-window::after {
-          display: none;
-        }
-
-        .sponsor-track,
-        .sponsor-track.reverse {
-          animation: none;
-        }
-
-        .sponsor-logo {
-          flex-basis: 150px;
-          scroll-snap-align: start;
-        }
-
-        .notice-grid {
-          align-items: start;
-        }
-
-        .section {
-          padding: 64px 0;
-        }
-
-        .prize-list {
-          grid-template-columns: 1fr;
-        }
-
-        .footer-grid {
-          flex-direction: column;
-        }
-      }
-
-      @media (max-width: 520px) {
-        .brand span {
-          display: none;
-        }
-
-        .button {
-          padding-inline: 15px;
-          font-size: 0.88rem;
-        }
-
-        .facts {
-          grid-template-columns: 1fr;
-        }
-
-        .route-image {
-          height: 220px;
-        }
+        html { scroll-behavior: auto; }
+        .button { transition: none; }
       }
     </style>
   </head>
   <body>
     <header class="site-header">
-      <nav class="wrap nav">
+      <nav class="wrap nav" aria-label="Hauptnavigation">
         <a class="brand" href="#top" aria-label="Lobärg-Run Start">
-          <img src="/lobaerg-assets/logo-run-small.png" alt="" />
+          <img src="/lobaerg-assets/logo-run-small.png" width="116" height="128" alt="" />
           <span>Lobärg-Run</span>
         </a>
-        <div class="nav-links" aria-label="Navigation">
-          <a href="#strecken">Strecken</a>
-          <a href="#team">Team</a>
-          <a href="#info">Info</a>
-          <a href="#sponsoren">Sponsoren</a>
+        <div class="nav-links">
+            <a href="#strecken">Strecken</a>
+            <a href="#info">Infos</a>
+            <a href="#team">Team</a>
+            <a href="#resultate">Resultate</a>
+            <a href="#sponsoren">Sponsoren</a>
         </div>
         <a class="button" href="https://trackmaxx.ch/registration/?race=LBR27">Anmelden</a>
+        <details class="menu">
+          <summary aria-label="Menü">
+            <svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+            <svg class="close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+          </summary>
+          <div>
+            <a href="#strecken">Strecken</a>
+            <a href="#info">Infos</a>
+            <a href="#team">Team</a>
+            <a href="#resultate">Resultate</a>
+            <a href="#sponsoren">Sponsoren</a>
+          </div>
+        </details>
       </nav>
     </header>
 
     <main>
       <section id="top" class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <p class="eyebrow">7. Ausgabe / Ersigen / 18.–27. Juni 2027</p>
-            <h1>Lobärg-Run 2027</h1>
-            <p class="hero-copy">
-              Der Lauf- und Bewegungsevent in Ersigen: zwei markierte, naturnahe Strecken durch Felder, Wiesen und den kühlen Ersiger Wald. Du startest innerhalb von zehn Tagen dann, wenn Wetter und Motivation passen.
-            </p>
-            <div class="actions">
-              <a class="button light" href="https://trackmaxx.ch/registration/?race=LBR27">Online-Anmeldung <span aria-hidden="true">→</span></a>
-              <a class="button outline" href="#strecken">Strecken ansehen <span aria-hidden="true">→</span></a>
-            </div>
+        <div class="wrap">
+          <p class="muted">Ersigen · 7. Ausgabe</p>
+          <h1>Lobärg-Run 2027</h1>
+          <p class="hero-date">18.–27. Juni</p>
+          <p class="hero-copy">Zehn Tage, zwei markierte Strecken durch Felder, Wiesen und den kühlen Ersiger Wald. Du startest, wann Wetter und Motivation passen.</p>
+          <div class="actions">
+            <a class="button large" href="https://trackmaxx.ch/registration/?race=LBR27">Jetzt anmelden</a>
+            <a class="link" href="#strecken">Strecken ansehen</a>
           </div>
-
-          <div class="fact-panel">
-            <div class="facts">
-              <div class="fact"><p class="label">Start</p><strong>Fr, 18. Juni 2027</strong><span>Uhrzeit folgt</span></div>
-              <div class="fact"><p class="label">Zielschluss</p><strong>So, 27. Juni 2027</strong><span>Uhrzeit folgt</span></div>
-              <div class="fact"><p class="label">Startfenster</p><strong>10 Tage</strong><span>Startzeit frei wählbar</span></div>
-              <div class="fact"><p class="label">Ort</p><strong>Ersigen</strong><span>Sportplatz Moos</span></div>
-            </div>
-            <div class="discipline">
-              <p class="label">Disziplinen</p>
-              <strong>Running / Walking / Nordic Walking / Spazieren / Teamwettbewerbe</strong>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="notice">
-        <div class="wrap notice-grid">
-          <p><strong>TrackMaxx übernimmt Anmeldung, Zeitmessung und Ranglisten.</strong></p>
-          <p class="body-copy">Die Zeitmessung erfolgt per Chip auf der Startnummer. Dein Resultat erscheint nach dem Zieleinlauf direkt online. Weitere Details zur Ausgabe 2027 folgen.</p>
-          <div class="actions" style="margin-top:0">
-            <a class="button outline" href="https://trackmaxx.ch/entrylist/?race=LBR27">Startliste</a>
-            <a class="button outline" href="/lobaerg-assets/reglement.pdf">Reglement</a>
-          </div>
+          <img class="hero-photo" width="1024" height="285" src="/lobaerg-assets/run-panorama.jpg" alt="Laufschuhe und Läuferbeine auf Kiesweg und Wiese" />
+          <dl class="facts">
+            <div><dt>Distanzen</dt><dd>8.6 und 13.5 km</dd></div>
+            <div><dt>Startzeit</dt><dd>Frei wählbar an zehn Tagen</dd></div>
+            <div><dt>Disziplinen</dt><dd>Running, Walking, Nordic Walking, Spazieren, Team</dd></div>
+            <div><dt>Ort</dt><dd>Sportplatz Moos, Ersigen</dd></div>
+          </dl>
+          <p class="lead">Start am Freitag, 18. Juni 2027, Zielschluss am Sonntag, 27. Juni 2027. Uhrzeiten und weitere Details folgen.</p>
         </div>
       </section>
 
       <section id="strecken" class="section">
-        <div class="wrap section-grid">
-          <div>
-            <p class="section-kicker">Strecken</p>
-            <h2 class="section-title">Zwei Routen, ein flexibles Startfenster.</h2>
-            <p class="lead">Beide Strecken sind markiert und stehen vom 18. bis 27. Juni 2027 zur Verfügung. Starttag und Startzeit bestimmst du selbst. Die gezeigten Pläne sind von 2026.</p>
-          </div>
-          <div class="route-grid">
-            <article class="card">
-              <a href="/lobaerg-assets/route-long.jpg"><img class="route-image" loading="lazy" src="/lobaerg-assets/route-long-web.jpg" alt="Langstrecke 13.5 km" /></a>
-              <div class="card-body">
-                <p class="card-kicker">Langstrecke</p>
-                <p class="route-distance">13.5 km</p>
-                <p class="body-copy">Abwechslungsreiche Route durch Felder, Wiesen und den Ersiger Wald.</p>
-                <a class="inline-link" href="/lobaerg-assets/route-long.jpg">Streckenplan 2026 öffnen <span aria-hidden="true">→</span></a>
-              </div>
+        <div class="wrap">
+          <h2>Strecken</h2>
+          <p class="lead">Beide Strecken sind markiert und stehen vom 18. bis 27. Juni 2027 zur Verfügung. Die gezeigten Pläne sind von 2026.</p>
+          <div class="two">
+            <article class="route">
+              <a href="/lobaerg-assets/route-short.jpg"><img loading="lazy" width="1200" height="919" src="/lobaerg-assets/route-short-web.jpg" alt="Streckenplan Kurzstrecke 8.6 km, 2026" /></a>
+              <p class="distance">8.6 km</p>
+              <h3>Kurzstrecke</h3>
+              <p class="muted">Kompakter Rundkurs für Running, Walking, Nordic Walking und Spazieren.</p>
+              <a class="link" href="/lobaerg-assets/route-short.jpg">Streckenplan 2026 öffnen</a>
             </article>
-            <article class="card">
-              <a href="/lobaerg-assets/route-short.jpg"><img class="route-image" loading="lazy" src="/lobaerg-assets/route-short-web.jpg" alt="Kurzstrecke 8.6 km" /></a>
-              <div class="card-body">
-                <p class="card-kicker">Kurzstrecke</p>
-                <p class="route-distance">8.6 km</p>
-                <p class="body-copy">Kompakter Rundkurs für Running, Walking, Nordic Walking und Spazieren.</p>
-                <a class="inline-link" href="/lobaerg-assets/route-short.jpg">Streckenplan 2026 öffnen <span aria-hidden="true">→</span></a>
-              </div>
+            <article class="route">
+              <a href="/lobaerg-assets/route-long.jpg"><img loading="lazy" width="1200" height="889" src="/lobaerg-assets/route-long-web.jpg" alt="Streckenplan Langstrecke 13.5 km, 2026" /></a>
+              <p class="distance">13.5 km</p>
+              <h3>Langstrecke</h3>
+              <p class="muted">Abwechslungsreiche Route durch Felder, Wiesen und den Ersiger Wald.</p>
+              <a class="link" href="/lobaerg-assets/route-long.jpg">Streckenplan 2026 öffnen</a>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="team" class="section dark">
-        <div class="wrap section-grid">
+      <section id="info" class="section soft">
+        <div class="wrap split">
           <div>
-            <p class="section-kicker">Team-Trophy</p>
-            <h2 class="section-title">Einzelstart anmelden, Teamnamen eintragen, Kilometer sammeln.</h2>
-            <p class="lead">Wer bei der Einzelanmeldung einen Teamnamen vermerkt, nimmt kostenlos an der lobärg-team-trophy teil. Ein Team ist komplett, sobald mindestens 5 bis maximal 8 Personen denselben Teamnamen verwenden.</p>
-            <p class="lead">Seit 2026: vergünstigter Startpreis bei Mehrfachstarts. Der 6. bis 10. Lauf pro Person sind kostenlos.</p>
-          </div>
-          <div class="team-cards">
-            <article class="team-card"><h3>Lobärg-team-trophy</h3><p class="body-copy">Wertung nach absolvierten Team-Kilometern; Mehrfachstarts zählen mit.</p></article>
-            <article class="team-card"><h3>Lobärg-highspeed-team</h3><p class="body-copy">Durchschnittstempo der 5 schnellsten Teammitglieder in der Disziplin Running.</p></article>
-            <article class="team-card"><h3>Nachtragen möglich</h3><p class="body-copy">Teamnamen können über den persönlichen Änderungslink oder im TrackMaxx-Konto ergänzt werden.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section id="info" class="section">
-        <div class="wrap section-grid">
-          <div>
-            <p class="section-kicker">Teilnahme</p>
-            <h2 class="section-title">Alles Wichtige vor dem Start.</h2>
-            <div class="actions">
-              <a class="button" href="https://trackmaxx.ch/registration/?race=LBR27">Zur Anmeldung</a>
+            <h2>Infos</h2>
+            <p class="lead">Alles Wichtige vor dem Start.</p>
+            <div class="side-links">
+              <a class="link" href="https://trackmaxx.ch/entrylist/?race=LBR27">Startliste</a>
+              <a class="link" href="/lobaerg-assets/reglement.pdf">Reglement (PDF)</a>
             </div>
           </div>
-          <div class="info-grid">
-            <article class="info-card"><h3>Startnummer</h3><p class="body-copy">Personifizierte Startnummer mit Vorname bei frühzeitiger Anmeldung. Die Frist für 2027 folgt.</p></article>
-            <article class="info-card"><h3>Versand</h3><p class="body-copy">Die Startnummern werden per A-Post verschickt. Die Versanddaten für 2027 folgen.</p></article>
-            <article class="info-card"><h3>Mehrfachstarts</h3><p class="body-copy">Weitere Starts können über den Änderungslink oder im TrackMaxx-Konto nachgebucht werden.</p></article>
-            <article class="info-card"><h3>Infrastruktur</h3><p class="body-copy">Keine Garderoben, Duschen oder Wertsachen-Depot. Eine Toilette ist vorhanden.</p></article>
+          <div class="faq">
+            <details>
+              <summary>Anmeldung und Zeitmessung</summary>
+              <div class="answer">
+                <p>TrackMaxx übernimmt Anmeldung, Zeitmessung und Ranglisten. Die Zeitmessung erfolgt per Chip auf der Startnummer. Dein Resultat erscheint nach dem Zieleinlauf direkt online.</p>
+                <p>Beim Walking, Nordic Walking und Spazieren gibt es eine Zeitmessung, aber keine Rangierung.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Startnummer und Versand</summary>
+              <div class="answer">
+                <p>Personifizierte Startnummer mit Vorname bei frühzeitiger Anmeldung. Die Startnummern werden per A-Post verschickt. Frist und Versanddaten für 2027 folgen.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Mehrfachstarts</summary>
+              <div class="answer">
+                <p>Weitere Starts können über den Änderungslink oder im TrackMaxx-Konto nachgebucht werden. Seit 2026 gilt ein vergünstigter Startpreis bei Mehrfachstarts. Der 6. bis 10. Lauf pro Person sind kostenlos.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Garderobe, WC und Verpflegung</summary>
+              <div class="answer">
+                <p>Keine Garderoben, Duschen oder Wertsachen-Depot. Eine Toilette ist vorhanden. Es wird keine Verpflegung angeboten.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Anreise und Start/Ziel</summary>
+              <div class="answer">
+                <p>Das Start- und Zielgelände liegt nahe beim Fussballplatz Moos in Ersigen und ist gut ausgeschildert. Grosser Parkplatz beim Schützenhaus Ersigen, Töpfereistrasse 24, 3423 Ersigen.</p>
+                <p>Mit dem ÖV: Bus Nr. 466 ab Bahnhof Burgdorf Richtung Koppigen. Ab Haltestelle Oberdorf, Ersigen sind es 5–7 Gehminuten.</p>
+                <p><a class="link" href="https://www.sbb.ch/de/">SBB Verbindung</a></p>
+              </div>
+            </details>
+            <details>
+              <summary>Sicherheit und Hunde</summary>
+              <div class="answer">
+                <p>Bitte absolviere die Strecke bei Tageslicht. Es gibt keinen Sanitätsdienst, im Notfall 144 anrufen. Bei Blitz, Donner und Wind ist der Wald nicht zu betreten.</p>
+                <p>Hunde sind an der Leine zu führen (Brut- und Setzzeit).</p>
+                <p>Massgebend ist das <a href="/lobaerg-assets/reglement.pdf">Reglement</a>.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Rahmenprogramm</summary>
+              <div class="answer">
+                <p>Rückblick auf das Rahmenprogramm 2026. Das Programm 2027 folgt.</p>
+                <img loading="lazy" width="1057" height="1500" src="/lobaerg-assets/program-web.jpg" alt="Plakat «Musik auf dem Lobärg» 2026: KreGas Schwyzerörgeliquartett, Jodlerklub Lyssach, Alphorngruppe Lobärg und Die Fidelen 60" />
+              </div>
+            </details>
           </div>
         </div>
       </section>
 
-      <section class="section white">
-        <div class="wrap prize-grid">
-          <div>
-            <p class="section-kicker">Preise</p>
-            <h2 class="section-title">Finisher:innen, Verlosung und Teampreise.</h2>
-            <p class="lead">Alle Finisher:innen erhalten ein Lobärgerli von Bäckerei Fischer, ein Sommertee oder Süssmost sowie eine Medaille für Kinder bis und mit 6. Klasse. Die Naturalpreise können bei Bäckerei Fischer oder im Café Fischer abgeholt werden. Stand 2026; Angaben für 2027 folgen.</p>
-            <div class="prize-list"><span>Coop-Gutscheine</span><span>Sportmassage</span><span>Team-Erlebnisse</span></div>
+      <section id="team" class="section">
+        <div class="wrap">
+          <h2>Team und Preise</h2>
+          <p class="lead">Wer bei der Einzelanmeldung einen Teamnamen vermerkt, nimmt kostenlos an der lobärg-team-trophy teil. Ein Team ist komplett, sobald mindestens 5 bis maximal 8 Personen denselben Teamnamen verwenden. Teamnamen können über den persönlichen Änderungslink oder im TrackMaxx-Konto ergänzt werden.</p>
+          <div class="two ruled">
+            <div><h3>Lobärg-team-trophy</h3><p>Wertung nach absolvierten Team-Kilometern; Mehrfachstarts zählen mit.</p></div>
+            <div><h3>Lobärg-highspeed-team</h3><p>Durchschnittstempo der 5 schnellsten Teammitglieder in der Disziplin Running.</p></div>
           </div>
-          <img class="media-image" loading="lazy" src="/lobaerg-assets/finisher.jpg" alt="Finisherpreise des Lobärg-Run" />
+          <div class="prizes">
+            <div>
+              <h3>Preise für Finisher:innen, Verlosung und Teams</h3>
+              <p>Alle Finisher:innen erhalten ein Lobärgerli von Bäckerei Fischer, ein Sommertee oder Süssmost sowie eine Medaille für Kinder bis und mit 6. Klasse. Die Naturalpreise können bei Bäckerei Fischer oder im Café Fischer abgeholt werden.</p>
+              <p>Dazu gibt es Coop-Gutscheine, Sportmassagen und Team-Erlebnisse. Stand 2026; Angaben für 2027 folgen.</p>
+            </div>
+            <img loading="lazy" width="475" height="200" src="/lobaerg-assets/finisher.jpg" alt="Lobärgerli, Sommertee und Süssmost" />
+          </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap arrival-grid">
-          <article class="arrival-card">
-            <div class="arrival-heading"><span class="pin" aria-hidden="true">⌖</span><h2>Anreise und Start/Ziel</h2></div>
-            <p class="lead">Das Start- und Zielgelände liegt nahe beim Fussballplatz Moos in Ersigen und ist gut ausgeschildert. Grosser Parkplatz beim Schützenhaus Ersigen, Töpfereistrasse 24, 3423 Ersigen.</p>
-            <p class="lead">Mit dem ÖV: Bus Nr. 466 ab Bahnhof Burgdorf Richtung Koppigen. Ab Haltestelle Oberdorf, Ersigen sind es 5-7 Gehminuten.</p>
-            <div class="actions"><a class="button outline" href="https://www.sbb.ch/de/">SBB Verbindung</a></div>
-          </article>
-          <article class="program-card">
-            <img loading="lazy" src="/lobaerg-assets/program-web.jpg" alt="Rahmenprogramm Lobärg-Run 2026" />
-            <div class="card-body"><h2>Unterhaltung</h2><p class="body-copy">Rückblick auf das Rahmenprogramm 2026. Das Programm 2027 folgt.</p></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section dark">
-        <div class="wrap section-grid">
-          <div>
-            <p class="section-kicker">Resultate</p>
-            <h2 class="section-title">Ranglisten und Leaderboard.</h2>
-            <p class="lead">Die Ranglisten 2026 sowie die Resultate der bisherigen Austragungen sind bei TrackMaxx verfügbar. Bestzeiten: Leaderboard 2021 bis 2024.</p>
-            <div class="actions"><a class="button light" href="https://trackmaxx.ch/results/?race=LBR26">Ranglisten 2026</a></div>
-          </div>
-          <div class="record-grid">
-            <article class="record-card"><p class="card-kicker">Frauen 13.5 km</p><strong>Gertrud Wiedemann / 1:00:05</strong></article>
-            <article class="record-card"><p class="card-kicker">Männer 13.5 km</p><strong>Cédric Lehmann / 46:41</strong></article>
-            <article class="record-card"><p class="card-kicker">Frauen 8.6 km</p><strong>Marie-Claire Hofstetter / 39:08</strong></article>
-            <article class="record-card"><p class="card-kicker">Männer 8.6 km</p><strong>Christof Kohler / 30:45</strong></article>
-          </div>
+      <section id="resultate" class="section soft">
+        <div class="wrap">
+          <h2>Resultate</h2>
+          <p class="lead">Die Ranglisten 2026 sowie die Resultate der bisherigen Austragungen sind bei TrackMaxx verfügbar. Bestzeiten: Leaderboard 2021 bis 2024.</p>
+          <div class="side-links"><a class="link" href="https://trackmaxx.ch/results/?race=LBR26">Ranglisten 2026</a></div>
+          <table>
+            <thead><tr><th scope="col">Strecke</th><th scope="col">Frauen</th><th scope="col">Männer</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">13.5 km</th>
+                <td data-label="Frauen"><strong>1:00:05</strong>Gertrud Wiedemann</td>
+                <td data-label="Männer"><strong>46:41</strong>Cédric Lehmann</td>
+              </tr>
+              <tr>
+                <th scope="row">8.6 km</th>
+                <td data-label="Frauen"><strong>39:08</strong>Marie-Claire Hofstetter</td>
+                <td data-label="Männer"><strong>30:45</strong>Christof Kohler</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
       <section id="sponsoren" class="section">
-        <div class="wrap section-grid">
-          <div>
-            <p class="section-kicker">Sponsoren 2026</p>
-            <h2 class="section-title">Lokale Partner machen den Run möglich.</h2>
-            <p class="lead">Herzlichen Dank allen Sponsorinnen und Sponsoren der Ausgabe 2026. Interesse am Sponsoring oder Fragen zum Laufevent? Kontakt: <a class="inline-link" href="mailto:lobaerg-run@scersigen.ch">lobaerg-run@scersigen.ch</a></p>
-          </div>
-          <div class="sponsor-showcase">
-            <div class="sponsor-window" aria-label="Sponsoren Logo-Karussell">
-              <div class="sponsor-track">
-                <a class="sponsor-logo" href="https://www.bernerlandbank.ch/Kontakt-Standorte/Standorte"><img src="/sponsor-assets/bernerland-bank.png" alt="Bernerland Bank" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.mobiliar.ch/generalagenturen/burgdorf/ronnie-luedi"><img src="/sponsor-assets/mobiliar.png" alt="Mobiliar" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://faesbau.ch/"><img src="/sponsor-assets/faes-bau.jpg" alt="Faes Bau" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.bsb-partner.ch/"><img src="/sponsor-assets/bsb-partner.jpg" alt="BSB + Partner" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.mosermalerag.ch/"><img src="/sponsor-assets/moser-maler.png" alt="Moser Maler" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.ypsomed.com/de/"><img src="/sponsor-assets/ypsomed.jpg" alt="Ypsomed" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://laserteam.ch/"><img src="/sponsor-assets/laserteam.jpg" alt="Laserteam" loading="eager" /></a>
-                <a class="sponsor-logo" href="http://www.gate-swiss.ch/"><img src="/sponsor-assets/gate-swiss.jpg" alt="Gate Swiss" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.wymobilien.ch/"><img src="/sponsor-assets/wymobilien.png" alt="Wyss Immobilien" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.immo-lounge.ch/"><img src="/sponsor-assets/immo-lounge.png" alt="Immo-Lounge" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.immopartner58.ch/"><img src="/sponsor-assets/immopartner.png" alt="Immopartner58" loading="eager" /></a>
-                <a class="sponsor-logo" href="http://spatia.ch/"><img src="/sponsor-assets/spatia.png" alt="Spatia" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.tomco-personal.ch/"><img src="/sponsor-assets/tomco.png" alt="Tomco Personal" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.nordfabrik.ch/"><img src="/sponsor-assets/nordfabrik.png" alt="Nordfabrik" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.ortho-team.ch/"><img src="/sponsor-assets/orthoteam.png" alt="Ortho-Team" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.visana.ch/"><img src="/sponsor-assets/visana.png" alt="Visana" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://myvino.ch/"><img src="/sponsor-assets/myvino.png" alt="MyVino" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.dayspa.ch/"><img src="/sponsor-assets/day-spa.png" alt="Day Spa Burgdorf" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://feldschloesschen.ch/"><img src="/sponsor-assets/feldschloesschen.png" alt="Feldschlösschen" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://engagement.migros.ch/de/kulturprozent"><img src="/sponsor-assets/migros.png" alt="Migros Kulturprozent" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.fobe.sid.be.ch/de/start/sportfonds.html"><img src="/sponsor-assets/sportfonds.jpg" alt="Sportfonds Kanton Bern" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.bernerlandbank.ch/Kontakt-Standorte/Standorte"><img src="/sponsor-assets/bernerland-bank.png" alt="Bernerland Bank" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.mobiliar.ch/generalagenturen/burgdorf/ronnie-luedi"><img src="/sponsor-assets/mobiliar.png" alt="Mobiliar" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://faesbau.ch/"><img src="/sponsor-assets/faes-bau.jpg" alt="Faes Bau" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.bsb-partner.ch/"><img src="/sponsor-assets/bsb-partner.jpg" alt="BSB + Partner" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.mosermalerag.ch/"><img src="/sponsor-assets/moser-maler.png" alt="Moser Maler" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.ypsomed.com/de/"><img src="/sponsor-assets/ypsomed.jpg" alt="Ypsomed" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://laserteam.ch/"><img src="/sponsor-assets/laserteam.jpg" alt="Laserteam" loading="eager" /></a>
-                <a class="sponsor-logo" href="http://www.gate-swiss.ch/"><img src="/sponsor-assets/gate-swiss.jpg" alt="Gate Swiss" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.wymobilien.ch/"><img src="/sponsor-assets/wymobilien.png" alt="Wyss Immobilien" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.immo-lounge.ch/"><img src="/sponsor-assets/immo-lounge.png" alt="Immo-Lounge" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.immopartner58.ch/"><img src="/sponsor-assets/immopartner.png" alt="Immopartner58" loading="eager" /></a>
-                <a class="sponsor-logo" href="http://spatia.ch/"><img src="/sponsor-assets/spatia.png" alt="Spatia" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.tomco-personal.ch/"><img src="/sponsor-assets/tomco.png" alt="Tomco Personal" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.nordfabrik.ch/"><img src="/sponsor-assets/nordfabrik.png" alt="Nordfabrik" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.ortho-team.ch/"><img src="/sponsor-assets/orthoteam.png" alt="Ortho-Team" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.visana.ch/"><img src="/sponsor-assets/visana.png" alt="Visana" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://myvino.ch/"><img src="/sponsor-assets/myvino.png" alt="MyVino" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.dayspa.ch/"><img src="/sponsor-assets/day-spa.png" alt="Day Spa Burgdorf" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://feldschloesschen.ch/"><img src="/sponsor-assets/feldschloesschen.png" alt="Feldschlösschen" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://engagement.migros.ch/de/kulturprozent"><img src="/sponsor-assets/migros.png" alt="Migros Kulturprozent" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.fobe.sid.be.ch/de/start/sportfonds.html"><img src="/sponsor-assets/sportfonds.jpg" alt="Sportfonds Kanton Bern" loading="eager" /></a>
-              </div>
-            </div>
-
-            <div class="sponsor-window" aria-label="Preis- und Naturalpartner Logo-Karussell">
-              <div class="sponsor-track reverse">
-                <a class="sponsor-logo" href="https://www.fischer-ersigen.ch/"><img src="/sponsor-assets/fischer-beck.jpg" alt="Bäckerei Fischer" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.roethlisbergers-most-obst.ch/"><img src="/sponsor-assets/roethlisberger.png" alt="Röthlisberger Obst und Most" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://sommertee.ch/"><img src="/sponsor-assets/sommertee.jpg" alt="Sommertee" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://cafefischer.ch/"><img src="/sponsor-assets/cafe-fischer.png" alt="Café Fischer" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.dregion.ch/2022/01/%C2%ABcoiffure-ren%C3%A9%C2%BB-wird-zu-%C2%ABmr-coiffeur%C2%BB.html"><img src="/sponsor-assets/mr-coiffeur.png" alt="Mr Coiffeur" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.aemmefit.ch/"><img src="/sponsor-assets/aemme-fit.png" alt="Aemme Fit" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.kurth-scheidegger.ch/"><img src="/sponsor-assets/kurth-scheidegger.png" alt="Kurth Scheidegger" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.praxis-serenity.ch/praxis/"><img src="/sponsor-assets/praxis-serenity.png" alt="Praxis Serenity" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://emmental.ch/de/"><img src="/sponsor-assets/emmental.jpg" alt="Emmental" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.svwe.ch"><img src="/sponsor-assets/sv-wiler-ersigen.png" alt="SV Wiler-Ersigen" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.savo.ch"><img src="/sponsor-assets/savo.jpeg" alt="Savo" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.svwe.ch"><img src="/sponsor-assets/one-b.gif" alt="1B" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.stauffers.ch/"><img src="/sponsor-assets/stauffers.png" alt="Stauffers" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://dedicationgym.ch/"><img src="/sponsor-assets/dedication.png" alt="Dedication Gym" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://sonnen.ch/"><img src="/sponsor-assets/sonnen.png" alt="Sonnen" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://burgdorferbier.ch/"><img src="/sponsor-assets/burgdorfer.png" alt="Burgdorfer Bier" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.fischer-ersigen.ch/"><img src="/sponsor-assets/fischer-beck.jpg" alt="Bäckerei Fischer" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.roethlisbergers-most-obst.ch/"><img src="/sponsor-assets/roethlisberger.png" alt="Röthlisberger Obst und Most" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://sommertee.ch/"><img src="/sponsor-assets/sommertee.jpg" alt="Sommertee" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://cafefischer.ch/"><img src="/sponsor-assets/cafe-fischer.png" alt="Café Fischer" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.dregion.ch/2022/01/%C2%ABcoiffure-ren%C3%A9%C2%BB-wird-zu-%C2%ABmr-coiffeur%C2%BB.html"><img src="/sponsor-assets/mr-coiffeur.png" alt="Mr Coiffeur" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.aemmefit.ch/"><img src="/sponsor-assets/aemme-fit.png" alt="Aemme Fit" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.kurth-scheidegger.ch/"><img src="/sponsor-assets/kurth-scheidegger.png" alt="Kurth Scheidegger" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.praxis-serenity.ch/praxis/"><img src="/sponsor-assets/praxis-serenity.png" alt="Praxis Serenity" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://emmental.ch/de/"><img src="/sponsor-assets/emmental.jpg" alt="Emmental" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.svwe.ch"><img src="/sponsor-assets/sv-wiler-ersigen.png" alt="SV Wiler-Ersigen" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://www.savo.ch"><img src="/sponsor-assets/savo.jpeg" alt="Savo" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.svwe.ch"><img src="/sponsor-assets/one-b.gif" alt="1B" loading="eager" /></a>
-                <a class="sponsor-logo" href="https://www.stauffers.ch/"><img src="/sponsor-assets/stauffers.png" alt="Stauffers" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://dedicationgym.ch/"><img src="/sponsor-assets/dedication.png" alt="Dedication Gym" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://sonnen.ch/"><img src="/sponsor-assets/sonnen.png" alt="Sonnen" loading="eager" /></a>
-                <a class="sponsor-logo square" href="https://burgdorferbier.ch/"><img src="/sponsor-assets/burgdorfer.png" alt="Burgdorfer Bier" loading="eager" /></a>
-              </div>
-            </div>
-
-            <article class="sponsor-note">
-              <h3>Danke für die Unterstützung</h3>
-              <p class="body-copy">Unsere Partner unterstützen Start und Ziel, Zeitmessung, Flyer, Natural- und Teampreise.</p>
-            </article>
-          </div>
+        <div class="wrap">
+          <h2>Sponsoren 2026</h2>
+          <p class="lead">Herzlichen Dank allen Sponsorinnen und Sponsoren der Ausgabe 2026. Unsere Partner unterstützen Start und Ziel, Zeitmessung, Flyer, Natural- und Teampreise.</p>
+          <ul class="logos">
+            <li><a href="https://www.bernerlandbank.ch/Kontakt-Standorte/Standorte"><img src="/sponsor-assets/bernerland-bank.png" alt="Bernerland Bank" loading="lazy" /></a></li>
+            <li><a href="https://www.mobiliar.ch/generalagenturen/burgdorf/ronnie-luedi"><img src="/sponsor-assets/mobiliar.png" alt="Mobiliar" loading="lazy" /></a></li>
+            <li><a href="https://faesbau.ch/"><img src="/sponsor-assets/faes-bau.jpg" alt="Faes Bau" loading="lazy" /></a></li>
+            <li><a href="https://www.bsb-partner.ch/"><img src="/sponsor-assets/bsb-partner.jpg" alt="BSB + Partner" loading="lazy" /></a></li>
+            <li><a href="https://www.mosermalerag.ch/"><img src="/sponsor-assets/moser-maler.png" alt="Moser Maler" loading="lazy" /></a></li>
+            <li><a href="https://www.ypsomed.com/de/"><img src="/sponsor-assets/ypsomed.jpg" alt="Ypsomed" loading="lazy" /></a></li>
+            <li><a href="https://laserteam.ch/"><img src="/sponsor-assets/laserteam.jpg" alt="Laserteam" loading="lazy" /></a></li>
+            <li><a href="http://www.gate-swiss.ch/"><img src="/sponsor-assets/gate-swiss.jpg" alt="Gate Swiss" loading="lazy" /></a></li>
+            <li><a href="https://www.wymobilien.ch/"><img src="/sponsor-assets/wymobilien.png" alt="Wyss Immobilien" loading="lazy" /></a></li>
+            <li><a href="https://www.immo-lounge.ch/"><img src="/sponsor-assets/immo-lounge.png" alt="Immo-Lounge" loading="lazy" /></a></li>
+            <li><a href="https://www.immopartner58.ch/"><img src="/sponsor-assets/immopartner.png" alt="Immopartner58" loading="lazy" /></a></li>
+            <li><a href="http://spatia.ch/"><img src="/sponsor-assets/spatia.png" alt="Spatia" loading="lazy" /></a></li>
+            <li><a href="https://www.tomco-personal.ch/"><img src="/sponsor-assets/tomco.png" alt="Tomco Personal" loading="lazy" /></a></li>
+            <li><a href="https://www.nordfabrik.ch/"><img src="/sponsor-assets/nordfabrik.png" alt="Nordfabrik" loading="lazy" /></a></li>
+            <li><a href="https://www.ortho-team.ch/"><img src="/sponsor-assets/orthoteam.png" alt="Ortho-Team" loading="lazy" /></a></li>
+            <li><a href="https://www.visana.ch/"><img src="/sponsor-assets/visana.png" alt="Visana" loading="lazy" /></a></li>
+            <li><a href="https://myvino.ch/"><img src="/sponsor-assets/myvino.png" alt="MyVino" loading="lazy" /></a></li>
+            <li><a href="https://www.dayspa.ch/"><img src="/sponsor-assets/day-spa.png" alt="Day Spa Burgdorf" loading="lazy" /></a></li>
+            <li><a href="https://feldschloesschen.ch/"><img src="/sponsor-assets/feldschloesschen.png" alt="Feldschlösschen" loading="lazy" /></a></li>
+            <li><a href="https://engagement.migros.ch/de/kulturprozent"><img src="/sponsor-assets/migros.png" alt="Migros Kulturprozent" loading="lazy" /></a></li>
+            <li><a href="https://www.fobe.sid.be.ch/de/start/sportfonds.html"><img src="/sponsor-assets/sportfonds.jpg" alt="Sportfonds Kanton Bern" loading="lazy" /></a></li>
+          </ul>
+          <h3 class="sponsor-title">Preis- und Naturalpartner</h3>
+          <ul class="logos">
+            <li><a href="https://www.fischer-ersigen.ch/"><img src="/sponsor-assets/fischer-beck.jpg" alt="Bäckerei Fischer" loading="lazy" /></a></li>
+            <li><a href="https://www.roethlisbergers-most-obst.ch/"><img src="/sponsor-assets/roethlisberger.png" alt="Röthlisberger Obst und Most" loading="lazy" /></a></li>
+            <li><a href="https://sommertee.ch/"><img src="/sponsor-assets/sommertee.jpg" alt="Sommertee" loading="lazy" /></a></li>
+            <li><a href="https://cafefischer.ch/"><img src="/sponsor-assets/cafe-fischer.png" alt="Café Fischer" loading="lazy" /></a></li>
+            <li><a href="https://www.dregion.ch/2022/01/%C2%ABcoiffure-ren%C3%A9%C2%BB-wird-zu-%C2%ABmr-coiffeur%C2%BB.html"><img src="/sponsor-assets/mr-coiffeur.png" alt="Mr Coiffeur" loading="lazy" /></a></li>
+            <li><a href="https://www.aemmefit.ch/"><img src="/sponsor-assets/aemme-fit.png" alt="Aemme Fit" loading="lazy" /></a></li>
+            <li><a href="https://www.kurth-scheidegger.ch/"><img src="/sponsor-assets/kurth-scheidegger.png" alt="Kurth Scheidegger" loading="lazy" /></a></li>
+            <li><a href="https://www.praxis-serenity.ch/praxis/"><img src="/sponsor-assets/praxis-serenity.png" alt="Praxis Serenity" loading="lazy" /></a></li>
+            <li><a href="https://emmental.ch/de/"><img src="/sponsor-assets/emmental.jpg" alt="Emmental" loading="lazy" /></a></li>
+            <li><a href="https://www.svwe.ch"><img src="/sponsor-assets/sv-wiler-ersigen.png" alt="SV Wiler-Ersigen" loading="lazy" /></a></li>
+            <li><a href="https://www.savo.ch"><img src="/sponsor-assets/savo.jpeg" alt="Savo" loading="lazy" /></a></li>
+            <li><a href="https://www.svwe.ch"><img src="/sponsor-assets/one-b.gif" alt="1B" loading="lazy" /></a></li>
+            <li><a href="https://www.stauffers.ch/"><img src="/sponsor-assets/stauffers.png" alt="Stauffers" loading="lazy" /></a></li>
+            <li><a href="https://dedicationgym.ch/"><img src="/sponsor-assets/dedication.png" alt="Dedication Gym" loading="lazy" /></a></li>
+            <li><a href="https://sonnen.ch/"><img src="/sponsor-assets/sonnen.png" alt="Sonnen" loading="lazy" /></a></li>
+            <li><a href="https://burgdorferbier.ch/"><img src="/sponsor-assets/burgdorfer.png" alt="Burgdorfer Bier" loading="lazy" /></a></li>
+          </ul>
+          <p class="lead">Interesse am Sponsoring oder Fragen zum Laufevent? Kontakt: <a class="link" href="mailto:lobaerg-run@scersigen.ch">lobaerg-run@scersigen.ch</a></p>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="wrap footer-grid">
-        <strong>Sportclub Ersigen / Lobärg-Run 2027</strong>
-        <div class="footer-links">
-          <a href="https://www.instagram.com/scersigen/">Instagram</a>
-          <a href="https://scersigen.ch/impressum">Impressum</a>
-          <a href="/datenschutz.html">Datenschutz</a>
-          <a href="mailto:lobaerg-run@scersigen.ch">Kontakt</a>
+    <footer class="closing">
+      <div class="wrap">
+        <div class="closing-grid">
+          <h2>18.–27. Juni 2027 in Ersigen</h2>
+          <a class="button large" href="https://trackmaxx.ch/registration/?race=LBR27">Jetzt anmelden</a>
+        </div>
+        <div class="footer-grid">
+          <span>Sportclub Ersigen / Lobärg-Run 2027</span>
+          <div class="footer-links">
+            <a href="https://www.instagram.com/scersigen/">Instagram</a>
+            <a href="https://scersigen.ch/impressum">Impressum</a>
+            <a href="/datenschutz.html">Datenschutz</a>
+            <a href="mailto:lobaerg-run@scersigen.ch">Kontakt</a>
+          </div>
         </div>
       </div>
     </footer>
+
+    <script>
+      const menu = document.querySelector(".menu");
+      const closeMenu = () => { menu.open = false; };
+      menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+      document.addEventListener("click", (event) => { if (!menu.contains(event.target)) closeMenu(); });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) {
+          closeMenu();
+          menu.querySelector("summary").focus();
+        }
+      });
+    </script>
   </body>
 </html>
